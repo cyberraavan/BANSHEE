@@ -1,0 +1,256 @@
+/* BANSHEE // amber/red siren on black. A sidebar form, not a top command
+   bar, and tabs instead of split panes - deliberately not WRAITH's shape. */
+
+Screen {
+    background: #000000;
+    color: #ff6b35;
+}
+
+* {
+    scrollbar-background: #000000;
+    scrollbar-color: #6b4530;
+    scrollbar-color-hover: #ff6b35;
+    scrollbar-color-active: #ff3864;
+    scrollbar-size-vertical: 1;
+}
+
+/* ------------------------------------------------------------- sidebar */
+
+#root {
+    height: 1fr;
+}
+
+#sidebar {
+    width: 42;
+    height: 1fr;
+    padding: 1 2;
+    background: #0a0502;
+    border-right: round #6b4530;
+}
+
+#brand {
+    height: 1;
+}
+
+#subbrand {
+    height: 1;
+}
+
+#tagline {
+    height: 1;
+    margin-bottom: 1;
+}
+
+.rule {
+    height: 1;
+    color: #6b4530;
+    margin-bottom: 1;
+}
+
+.field-label {
+    height: 1;
+    color: #6b4530;
+    margin-top: 1;
+}
+
+Button {
+    min-width: 12;
+    background: #1a0f08;
+    color: #ff6b35;
+    border: tall #ff6b35;
+    text-style: bold;
+}
+
+Button:hover {
+    background: #ff3864;
+    color: #000000;
+    border: tall #ff3864;
+}
+
+Button:focus {
+    text-style: bold reverse;
+}
+
+#execute {
+    width: 1fr;
+    margin-top: 1;
+}
+
+#sidebar-status {
+    height: 1;
+    margin-top: 1;
+    text-align: center;
+}
+
+Input {
+    background: #000000;
+    color: #ff6b35;
+    border: tall #6b4530;
+}
+
+Input:focus {
+    border: tall #ff3864;
+}
+
+Input > .input--placeholder {
+    color: #6b4530;
+}
+
+Input > .input--cursor {
+    background: #ff6b35;
+    color: #000000;
+}
+
+/* Select's own box is height: auto by default and just wraps SelectCurrent,
+   which draws the real border and label - style that, not Select itself. */
+SelectCurrent {
+    background: #000000;
+    border: tall #6b4530;
+    color: #ff6b35;
+}
+
+SelectCurrent:focus {
+    border: tall #ff3864;
+}
+
+SelectCurrent Static#label {
+    color: #ff6b35;
+}
+
+SelectCurrent .arrow {
+    color: #6b4530;
+}
+
+Select.-expanded SelectCurrent {
+    border: tall #ff3864;
+}
+
+SelectOverlay {
+    border: tall #6b4530;
+    background: #0a0502;
+    color: #ff6b35;
+}
+
+SelectOverlay > .option-list--option-highlighted {
+    background: #6b4530;
+    color: #ff6b35;
+}
+
+/* ---------------------------------------------------------------- main */
+
+#main {
+    width: 1fr;
+    height: 1fr;
+    padding: 0 1;
+}
+
+#views {
+    height: 1fr;
+}
+
+#views ContentSwitcher,
+#views TabPane {
+    height: 1fr;
+    padding: 0;
+}
+
+Tabs {
+    background: #000000;
+}
+
+Tab {
+    color: #6b4530;
+}
+
+Tab.-active {
+    color: #ff6b35;
+    text-style: bold;
+}
+
+Tab:hover {
+    color: #ff3864;
+}
+
+Underline > .underline--bar {
+    color: #ff3864;
+    background: #1a0f08;
+}
+
+DataTable {
+    height: 1fr;
+    background: #000000;
+    color: #ff6b35;
+}
+
+DataTable > .datatable--header {
+    background: #1a0f08;
+    color: #ff3864;
+    text-style: bold;
+}
+
+DataTable > .datatable--cursor {
+    background: #ff6b35;
+    color: #000000;
+}
+
+DataTable > .datatable--hover {
+    background: #1a0f08;
+}
+
+#opslog {
+    background: #000000;
+    padding: 0 1;
+}
+
+#status {
+    height: 1;
+    margin-top: 1;
+    padding: 0 1;
+    background: #1a0f08;
+}
+
+Footer {
+    background: #1a0f08;
+}
+
+/* ------------------------------------------------------- scope gate */
+
+AuthGate {
+    align: center middle;
+    background: #000000 85%;
+}
+
+#gate {
+    width: 72;
+    height: auto;
+    padding: 1 2;
+    background: #0a0502;
+    border: heavy #ff3864;
+}
+
+#gate-title {
+    width: 100%;
+    text-align: center;
+    color: #ff3864;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+#gate-body {
+    margin-bottom: 1;
+}
+
+#gate-buttons {
+    height: auto;
+    align: center middle;
+}
+
+#gate-buttons Button {
+    margin: 0 2;
+}
+
+#gate-yes {
+    border: tall #ff3864;
+    color: #ff3864;
+    background: #1a0510;
+}

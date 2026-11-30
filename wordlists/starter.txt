@@ -1,0 +1,30 @@
+# Small starter list, used only when no downloaded part is present.
+# Run python fetch_wordlists.py for the real params/headers/vhosts/secrets lists.
+id
+page
+debug
+test
+admin
+user
+token
+callback
+redirect
+next
+url
+path
+file
+q
+search
+sort
+filter
+limit
+offset
+format
+lang
+X-Forwarded-For
+X-Forwarded-Host
+X-Real-IP
+X-Original-URL
+X-Rewrite-URL
+X-Debug
+X-Api-Key

@@ -1,0 +1,64 @@
+{
+  "parts": {
+    "params": {
+      "entries": 6532,
+      "default": true,
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/burp-parameter-names.txt",
+          "sha256": "91f7e457415ffd0e4278d13887804036b62240a135a022a6fd6e831a7151899f",
+          "added": 6453
+        },
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Variables/awesome-environment-variable-names.txt",
+          "sha256": "b71fcc11e8e0544ae6c414cd9a5c85024e1b76e865e4739dcd5469d8590bac15",
+          "added": 79
+        }
+      ]
+    },
+    "headers": {
+      "entries": 1128,
+      "default": false,
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/BurpSuite-ParamMiner/lowercase-headers",
+          "sha256": "ac97efa3594b96d8580e596d1b32e381e7e96755ac77f8c9c1214eac8bf6943e",
+          "added": 1100
+        },
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Miscellaneous/Web/http-request-headers/http-request-headers-common-non-standard-fields.txt",
+          "sha256": "a45636b179401a58bcc1e0880330384615546d97d3d77f4594094326b371d640",
+          "added": 23
+        },
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Miscellaneous/Web/http-request-headers/http-request-headers-common-ip-address.txt",
+          "sha256": "4043d909262426be14286c81f2f85c3b34f5a21cb1f7ad677d619f79a9a0cde1",
+          "added": 5
+        }
+      ]
+    },
+    "vhosts": {
+      "entries": 20000,
+      "default": false,
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/DNS/subdomains-top1million-20000.txt",
+          "sha256": "685fad386d19c3b7ecbcd18645606bc5c47a3b2339fa3d79f44c46bd9e79c1ef",
+          "added": 20000
+        }
+      ]
+    },
+    "secrets": {
+      "entries": 68,
+      "default": false,
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Variables/secret-keywords.txt",
+          "sha256": "d1932622ea70a456277b9b7a75749d5fccc0712ebc3b15c7f7791fcb21eb0bc8",
+          "added": 68
+        }
+      ]
+    }
+  },
+  "failed": []
+}
