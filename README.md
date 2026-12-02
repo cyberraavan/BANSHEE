@@ -126,8 +126,24 @@ banshee.py --from-wraith reports/target_20261130.json       # fuzz WRAITH's find
 | `--from-wraith` | none | a WRAITH JSON report; fuzz each URL it found |
 | `--template` | `{url}?FUZZ=1` | with `--from-wraith`, how each found URL is turned into a target |
 | `--wraith-status` | `200-299,301,302,307,308,401,403,405` | which of WRAITH's results to use |
+| `--proxy` | none | route all requests through this proxy |
 
 If no parts are present, the small `wordlists/starter.txt` list is used.
+
+### Using a proxy (including Tor)
+
+`--proxy` takes any URL `httpx` understands: `http://127.0.0.1:8080` (Burp,
+for example) or `socks5://127.0.0.1:9050` (a running Tor instance). BANSHEE
+only ever sends its requests through that one proxy; it does not rotate or
+manage the proxy itself.
+
+To keep a Tor circuit rotating (a fresh exit IP every so often) while BANSHEE
+runs, run [SHROUD](https://github.com/cyberraavan/SHROUD) alongside Tor and
+point `--proxy` at Tor directly (`socks5://127.0.0.1:9050`) - SHROUD and
+BANSHEE don't talk to each other, SHROUD just keeps signalling Tor to rotate.
+Note that Tor's exit IPs are a well-known, widely published list; many WAFs
+block them outright, so this is not a reliable way to get past a WAF that
+already blocks Tor itself.
 
 ### Using a WRAITH report
 
