@@ -10,8 +10,10 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import contextlib
 import hashlib
 import json
+import os
 import re
 import secrets
 import sys
@@ -320,6 +322,35 @@ class Filters:
 # ----------------------------------------------------------------- requests
 
 
+HUB_URL = os.environ.get("COVEN_HUB_URL")
+HUB_TOKEN = os.environ.get("COVEN_HUB_TOKEN")
+
+
+async def _push_hub(client: httpx.AsyncClient, path: str, payload: dict) -> None:
+    """Optionally mirror a result to COVEN's local hub, in real time, in
+    addition to the normal -o file this tool already writes. A complete
+    no-op unless COVEN itself set COVEN_HUB_URL/COVEN_HUB_TOKEN for this
+    process; BANSHEE works exactly as before when run on its own. The hub
+    being slow, offline, or gone mid-scan must never fail or stall the scan
+    itself, so failures here are swallowed.
+    """
+    if not HUB_URL:
+        return
+    with contextlib.suppress(httpx.HTTPError, asyncio.TimeoutError):
+        await client.post(
+            f"{HUB_URL}{path}", json=payload, headers={"Authorization": f"Bearer {HUB_TOKEN}"}, timeout=2.0
+        )
+
+
+def _severity(status: int) -> str:
+    """A rough severity bucket from a hit's status code, for the hub's finding feed."""
+    if 200 <= status < 400:
+        return "info"
+    if status in (401, 403, 405):
+        return "medium"
+    return "low"
+
+
 def make_client(timeout: float, insecure: bool, proxy: str | None = None) -> httpx.AsyncClient:
     return httpx.AsyncClient(
         headers={"User-Agent": USER_AGENT},
@@ -456,10 +487,6 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 
 async def run(args: argparse.Namespace, lanes: Lanes, hits: list[Hit]) -> Scanner:
-    def report(hit: Hit) -> None:
-        hits.append(hit)
-        print(printable(f"{hit.status}  {hit.size:>8}  {hit.words:>6}w  {hit.part:<12} {hit.value}  {hit.url}"), flush=True)
-
     method = args.method if args.method != "GET" or not args.data else "POST"
     headers = parse_headers(args.header)
     filters = Filters(
@@ -476,8 +503,27 @@ async def run(args: argparse.Namespace, lanes: Lanes, hits: list[Hit]) -> Scanne
     else:
         targets = [args.url]
         allowed = {urlsplit(args.url.replace(args.keyword, "x")).hostname or ""}
+    target_desc = args.url or f"--from-wraith {args.from_wraith}"
     workers = max(20, len(lanes))
     async with make_client(args.timeout, args.insecure, args.proxy) as client:
+        hub_pushes: list[asyncio.Task] = []
+
+        def report(hit: Hit) -> None:
+            hits.append(hit)
+            print(printable(f"{hit.status}  {hit.size:>8}  {hit.words:>6}w  {hit.part:<12} {hit.value}  {hit.url}"), flush=True)
+            if HUB_URL:
+                payload = {
+                    "target": target_desc,
+                    "tool": "banshee",
+                    "kind": "banshee-hit",
+                    "severity": _severity(hit.status),
+                    "detail": f"{hit.part}={hit.value} -> {hit.status} {hit.size}b {hit.words}w",
+                    "url": hit.url,
+                }
+                # Fire-and-forget would risk the process exiting before the
+                # request is sent; track it so we can wait for it below instead.
+                hub_pushes.append(asyncio.create_task(_push_hub(client, "/api/findings", payload)))
+
         scanner = Scanner(client, args.rate, allowed)
         scanner.max_errors = max(MAX_CONSECUTIVE_ERRORS, 2 * workers)
         for index, target_template in enumerate(targets, 1):
@@ -489,6 +535,8 @@ async def run(args: argparse.Namespace, lanes: Lanes, hits: list[Hit]) -> Scanne
                 print(f"[x] {exc}", file=sys.stderr)
                 if len(targets) == 1:
                     raise
+        if hub_pushes:
+            await asyncio.gather(*hub_pushes)
     return scanner
 
 
