@@ -127,7 +127,7 @@ class AuthGate(ModalScreen[bool]):
 
 
 class Banshee(App):
-    TITLE = "BANSHEE"
+    TITLE = "BANSHEE — HTTP fuzzer"
     CSS_PATH = "banshee.tcss"
     BINDINGS = [
         Binding("ctrl+s", "save_report", "Save report", priority=True),

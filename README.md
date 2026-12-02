@@ -1,4 +1,4 @@
-# BANSHEE
+# BANSHEE — HTTP fuzzer
 
 HTTP fuzzing for **authorized** security testing. Put a keyword (`FUZZ` by
 default) anywhere in a URL, a header, or request data, and BANSHEE tries every
