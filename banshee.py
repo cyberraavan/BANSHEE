@@ -324,6 +324,13 @@ class Filters:
 
 HUB_URL = os.environ.get("COVEN_HUB_URL")
 HUB_TOKEN = os.environ.get("COVEN_HUB_TOKEN")
+# Set only by COVEN when this run is one step of a chain. Invoked via
+# --from-wraith, BANSHEE has no single URL of its own to describe itself with
+# (target_desc below falls back to the --from-wraith path) - without this,
+# every hub push from a chained run would be tagged with that path instead of
+# the chain's actual target, and COVEN's live view (which filters by the
+# chain's exact target) would never see it.
+HUB_TARGET = os.environ.get("COVEN_HUB_TARGET")
 
 
 async def _push_hub(client: httpx.AsyncClient, path: str, payload: dict) -> None:
@@ -513,7 +520,7 @@ async def run(args: argparse.Namespace, lanes: Lanes, hits: list[Hit]) -> Scanne
             print(printable(f"{hit.status}  {hit.size:>8}  {hit.words:>6}w  {hit.part:<12} {hit.value}  {hit.url}"), flush=True)
             if HUB_URL:
                 payload = {
-                    "target": target_desc,
+                    "target": HUB_TARGET or target_desc,
                     "tool": "banshee",
                     "kind": "banshee-hit",
                     "severity": _severity(hit.status),
